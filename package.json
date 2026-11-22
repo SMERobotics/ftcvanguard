@@ -8,6 +8,14 @@
     "server:dev": "uv run --directory server dev",
     "ios": "bun run --cwd ios start",
     "ios:ios": "bun run --cwd ios ios",
-    "ios:typecheck": "bun run --cwd ios typecheck"
+    "ios:typecheck": "bun run --cwd ios typecheck",
+    "web:generate_types": "bun x openapi-typescript http://127.0.0.1:8000/openapi.json -o ./web/src/lib/api/v2.d.ts\n"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.17.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.9.3"
   }
 }
