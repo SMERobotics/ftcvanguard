@@ -45,6 +45,12 @@ npm run dev -- --open
 
 ## Building
 
+The browser renders the app and requests the schedule after the schedule page mounts.
+Set `API_SERVER` to the API base URL that browsers can reach. It defaults to
+`http://127.0.0.1:8000` for local development. For a cross-origin deployment, set
+`WEB_ORIGINS` on the API to a JSON array of allowed frontend origins, such as
+`["https://vanguard.example.com"]`.
+
 To create a production version of your app:
 
 ```sh

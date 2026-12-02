@@ -11,6 +11,12 @@ class Settings(BaseSettings):
     ftc_api_username: str
     ftc_api_token: SecretStr
     ftc_api_season: int
+    web_origins: list[str] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:4173",
+        "http://127.0.0.1:4173",
+    ]
 
 
 @lru_cache

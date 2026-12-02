@@ -1,10 +1,23 @@
 <script lang="ts">
     import { ScrollArea } from "bits-ui";
     import ScheduleCard from "#lib/components/schedule/ScheduleCard.svelte"
-    import type { PageProps } from "./$types";
+    import { onMount } from "svelte";
+    import { getSchedule } from "#lib/api/schedule.js";
 	import { Checkbox } from "@ftcvanguard/design";
 
-    let { data }: PageProps = $props();
+    let schedule = $state<Awaited<ReturnType<typeof getSchedule>>>();
+    let failed = $state(false);
+
+    onMount(() => {
+        const controller = new AbortController();
+        getSchedule("USMOKSKCWM7", controller.signal)
+            .then((data) => { schedule = data; })
+            .catch(() => {
+                if (!controller.signal.aborted) failed = true;
+            });
+        return () => controller.abort();
+    });
+
     let leftWidth = $state(30);
     let container: HTMLDivElement;
 
@@ -38,19 +51,27 @@
         </div>
         <ScrollArea.Root class="min-h-0 min-w-0 flex-1">
             <ScrollArea.Viewport class="size-full overscroll-contain">
-                <div class="flex flex-col gap-2 p-2 pr-3">
-                    {#if showAll}
-                        {#each data.schedule.schedule as match}
-                            <ScheduleCard match={match} />
-                        {/each}
-                    {:else}
-                        {#each data.schedule.schedule as match}
-                            {#if match.teams.red.some(team => team.number == teamNumber) || match.teams.blue.some(team => team.number == teamNumber)}
+                {#if failed}
+                    <p class="p-2 text-center text-fg-subtle" role="alert">Could not load the schedule.</p>
+                {:else if !schedule}
+                    <p class="p-2 text-center text-fg-subtle" role="status">Loading schedule…</p>
+                {:else if schedule.schedule.length === 0}
+                    <p class="text-fg-subtle justify-center align-middle text-center">There are no matches for the selected event.</p>
+                {:else}
+                    <div class="flex flex-col gap-2 p-2 pr-3">
+                        {#if showAll}
+                            {#each schedule.schedule as match}
                                 <ScheduleCard match={match} />
-                            {/if}
-                        {/each}
-                    {/if}
-                </div>
+                            {/each}
+                        {:else}
+                            {#each schedule.schedule as match}
+                                {#if match.teams.red.some(team => team.number == teamNumber) || match.teams.blue.some(team => team.number == teamNumber)}
+                                    <ScheduleCard match={match} />
+                                {/if}
+                            {/each}
+                        {/if}
+                    </div>
+                {/if}
             </ScrollArea.Viewport>
             <ScrollArea.Scrollbar orientation="vertical" class="flex w-2 touch-none p-0.5">
                 <ScrollArea.Thumb class="flex-1 rounded-full bg-current/30" />
