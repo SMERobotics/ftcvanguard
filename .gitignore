@@ -30,3 +30,4 @@ config.toml
 
 prompts/
 .idea/
+*~lock~
