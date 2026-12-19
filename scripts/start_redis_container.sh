@@ -1,1 +1,0 @@
-sudo docker container start vanguard-redis

@@ -8,6 +8,9 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
     redis_url: str
+    database_url: str
+    # to get a secret key run openssl rand -hex 32
+    secret_key: str
     ftc_api_username: str
     ftc_api_token: SecretStr
     ftc_api_season: int
