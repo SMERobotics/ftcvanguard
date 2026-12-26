@@ -43,6 +43,7 @@
 	"dependencies": {
 		"@ftcvanguard/design": "^0.1.0",
 		"@lucide/svelte": "^1.67.0",
-		"bits-ui": "^2.19.3"
+		"bits-ui": "^2.19.3",
+		"openapi-fetch": "^0.17.0"
 	}
 }

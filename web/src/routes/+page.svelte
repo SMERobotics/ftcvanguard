@@ -1,8 +1,12 @@
 <script lang="ts">
-    import {onMount} from "svelte";
-    import {goto} from "$app/navigation"
+    import { goto } from "$app/navigation"
+    import { auth } from "#lib/auth.svelte.ts"
 
-    onMount(() => {
-        goto("/schedule")
+    $effect(() => {
+        if (auth.ready) void goto(auth.destination, { replaceState: true })
     })
 </script>
+
+{#if auth.error}
+    <p role="alert" class="p-4">{auth.error}</p>
+{/if}
