@@ -9,8 +9,8 @@ class Settings(BaseSettings):
 
     redis_url: str
     database_url: str
-    # to get a secret key run openssl rand -hex 32
-    secret_key: str
+    # Accept legacy .env files that still contain SECRET_KEY.
+    secret_key: SecretStr | None = None
     ftc_api_username: str
     ftc_api_token: SecretStr
     ftc_api_season: int
@@ -20,6 +20,19 @@ class Settings(BaseSettings):
         "http://localhost:4173",
         "http://127.0.0.1:4173",
     ]
+
+    google_client_id: str
+    google_client_secret: SecretStr
+    google_redirect_uri: str
+
+    github_client_id: str
+    github_client_secret: SecretStr
+    github_redirect_uri: str
+
+    oauth_session_secret: SecretStr
+
+    frontend_url: str
+    production: bool
 
 
 @lru_cache

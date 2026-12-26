@@ -1,17 +1,24 @@
 <script lang="ts">
-    import { ScrollArea } from "bits-ui";
+    import      { ScrollArea } from "bits-ui";
     import ScheduleCard from "#lib/components/schedule/ScheduleCard.svelte"
     import { onMount } from "svelte";
-    import { getSchedule } from "#lib/api/schedule.js";
+    import { api } from "#lib/api/api.js";
+    import type { components } from "#lib/api/v2.d.ts";
 	import { Checkbox } from "@ftcvanguard/design";
 
-    let schedule = $state<Awaited<ReturnType<typeof getSchedule>>>();
+    let schedule = $state<components["schemas"]["Schedule"]>();
     let failed = $state(false);
 
     onMount(() => {
         const controller = new AbortController();
-        getSchedule("USMOKSKCWM7", controller.signal)
-            .then((data) => { schedule = data; })
+        api.GET("/api/v2/schedule", {
+            params: { query: { event: "USMOKSKCWM7" } },
+            signal: controller.signal,
+        })
+            .then(({ data, response }) => {
+                if (!response.ok) throw new Error(`Schedule API returned HTTP ${response.status}`);
+                schedule = data;
+            })
             .catch(() => {
                 if (!controller.signal.aborted) failed = true;
             });
@@ -41,6 +48,11 @@
     }
 
 </script>
+
+<svelte:head>
+    <title>Schedule | Vanguard</title>
+</svelte:head>
+
 <div class="flex min-h-0 min-w-0 flex-1 flex-col lg:flex-row" bind:this={container}>
     <div
         class="flex h-3/5 min-h-0 min-w-0 shrink-0 flex-col border-b lg:h-full lg:w-(--schedule-width) lg:border-b-0"

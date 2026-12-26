@@ -1,7 +1,9 @@
 @import '@ftcvanguard/design/styles.css';
 @import 'tailwindcss';
 @import '@ftcvanguard/design/theme.css';
-@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/forms' {
+    strategy: 'class';
+}
 @plugin '@tailwindcss/typography';
 
 @theme inline {

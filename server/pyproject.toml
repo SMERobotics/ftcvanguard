@@ -8,13 +8,15 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "alembic>=1.20.1",
+    "authlib>=1.9.12",
     "fastapi>=0.141.1",
     "httpx[socks]>=0.28.1",
+    "itsdangerous>=2.2.0",
     "psycopg>=3.3.10",
     "pwdlib[argon2]>=0.4.2",
     "pydantic>=2.13.5",
     "pydantic-settings>=2.15.0",
-    "pyjwt>=2.15.1",
     "python-multipart>=0.0.37",
     "redis>=8.1.0",
     "sqlmodel>=0.0.51",
