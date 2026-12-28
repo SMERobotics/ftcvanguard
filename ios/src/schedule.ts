@@ -1,34 +1,15 @@
+import {api} from "./api/api";
+import type { components } from "./api/v2.d.ts"
+
 export const EVENT = 'USMOKSKCWLT1';
 export const TEAM = 26855;
 export const TIME_ZONE = 'America/Chicago';
-export const SCHEDULE_URL = `http://100.64.135.121:8000/api/v2/schedule?event=${EVENT}`;
 
 export type Alliance = 'red' | 'blue';
 export type Level = 'PRACTICE' | 'QUALIFICATION' | 'PLAYOFF';
-export type Team = {
-  number: number;
-  name: string;
-  attributes: {
-    surrogate: boolean;
-    absent: boolean;
-    disqualified: boolean | null;
-    participating: boolean | null;
-  };
-};
-export type Match = {
-  name: string;
-  field: string;
-  tournament: { level: Level; series: number; match: number };
-  timestamps: {
-    scheduled: number;
-    estimated: number | null;
-    actual: number | null;
-    reportedAt: number | null;
-    updatedAt: number | null;
-  };
-  teams: Record<Alliance, Team[]>;
-  results: Record<Alliance, { score: number | null; win: boolean | null }>;
-};
+export type Team = components["schemas"]["Team"]
+export type Match = components["schemas"]["Match"]
+
 export type MatchSection = { key: string; date: string; title: string; data: Match[] };
 
 const levels: Level[] = ['PRACTICE', 'QUALIFICATION', 'PLAYOFF'];
@@ -44,11 +25,20 @@ const flags = [
 ] as const;
 
 export async function fetchSchedule(signal: AbortSignal): Promise<Match[]> {
-  const response = await fetch(SCHEDULE_URL, { signal });
-  if (!response.ok) throw new Error(`Schedule request failed (${response.status})`);
-  const body = await response.json();
-  if (!Array.isArray(body?.schedule)) throw new Error('Invalid schedule response');
-  return body.schedule;
+  const { data, error, response } = await api.GET("/api/v2/schedule", {
+    params: {
+      query: {
+        event: EVENT,
+      },
+    },
+    signal,
+  });
+
+  if (!response.ok || !data) {
+    throw new Error(error?.toString() ?? "Failed to fetch schedule");
+  }
+
+  return data.schedule;
 }
 
 export function teamAlliance(match: Match): Alliance | undefined {

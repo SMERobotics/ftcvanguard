@@ -449,8 +449,8 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                /** @description Must be an allowed frontend origin. */
                 origin?: string | null;
+                "X-Vanguard-Client"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -510,7 +510,10 @@ export interface operations {
     _api_v2_auth_register_api_v2_auth_register_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                origin?: string | null;
+                "X-Vanguard-Client"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -523,7 +526,6 @@ export interface operations {
             /** @description Successful Response */
             200: {
                 headers: {
-                    "Set-Cookie"?: string;
                     [name: string]: unknown;
                 };
                 content?: never;
@@ -534,16 +536,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"] | components["schemas"]["Detail"];
-                };
-            };
-            /** @description Service Unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Detail"];
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -551,7 +544,10 @@ export interface operations {
     _api_v2_auth_register_onboard_api_v2_auth_register_onboard_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                origin?: string | null;
+                "X-Vanguard-Client"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -585,8 +581,8 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                /** @description Must be an allowed frontend origin. */
                 origin?: string | null;
+                "X-Vanguard-Client"?: string | null;
             };
             path?: never;
             cookie?: never;
@@ -732,8 +728,8 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                /** @description Must be an allowed frontend origin. */
                 origin?: string | null;
+                "X-Vanguard-Client"?: string | null;
             };
             path?: never;
             cookie?: {
@@ -810,8 +806,8 @@ export interface operations {
         parameters: {
             query?: never;
             header?: {
-                /** @description Must be an allowed frontend origin. */
                 origin?: string | null;
+                "X-Vanguard-Client"?: string | null;
             };
             path?: never;
             cookie?: {

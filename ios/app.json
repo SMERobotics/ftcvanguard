@@ -17,7 +17,8 @@
         },
         "NSLocalNetworkUsageDescription": "Vanguard connects to a local development server to fetch data."
       },
-      "bundleIdentifier": "com.milesmuehlbach.vanguard"
+      "bundleIdentifier": "com.milesmuehlbach.vanguard",
+      "appleTeamId": "2NJVJ687UB"
     },
     "plugins": [
       "expo-router",

@@ -141,9 +141,20 @@ async def create_pending_registration(
 
     return response
 
-def require_origin(origin: Annotated[str | None, Header(description="Must be an allowed frontend origin.")] = None):
-    if origin not in settings.web_origins:
-        raise HTTPException(status_code=403, detail="Invalid origin")
+def require_origin(
+        origin: Annotated[str | None, Header()] = None,
+        mobile: Annotated[
+            str | None,
+            Header(alias="X-Vanguard-Client")
+        ] = None
+):
+    if origin in settings.web_origins:
+        return
+
+    if origin is None and mobile == "mobile":
+        return
+
+    raise HTTPException(403, "Invalid request origin")
 
 def get_current_user(session: CurrentSession):
     return session.user
@@ -178,18 +189,7 @@ async def _api_v2_auth_token(
     return response
 
 @auth.post(
-    "/register", summary="Register a new user", response_class=Response,
-    responses={
-        200: {"headers": COOKIE_HEADERS},
-        422: {
-            "description": "Validation Error",
-            "content": {"application/json": {"schema": {"anyOf": [
-                {"$ref": "#/components/schemas/HTTPValidationError"},
-                {"$ref": "#/components/schemas/Detail"},
-            ]}}},
-        },
-        503: ERROR,
-    },
+    "/register", summary="Register a new user", response_class=Response, dependencies=[Depends(require_origin)]
 )
 async def _api_v2_auth_register(db: DB, form_data: PasswordRegistration, request: Request):
     await validate_password(form_data.password)
@@ -210,7 +210,7 @@ async def _api_v2_auth_register(db: DB, form_data: PasswordRegistration, request
     await create_session(request, response, new_user.id)
     return response
 
-@auth.post("/register/onboard")
+@auth.post("/register/onboard", dependencies=[Depends(require_origin)])
 async def _api_v2_auth_register_onboard(db: DB, form_data: Onboard, session: CurrentSession):
     try:
         with db.begin():

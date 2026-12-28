@@ -39,7 +39,7 @@ app.add_middleware(
     allow_origins=get_settings().web_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "PATCH"],
-    allow_headers=["Content-Type", "Authorization", "X-CSRF-Token"],
+    allow_headers=["Content-Type", "Authorization", "X-CSRF-Token", "X-Vanguard-Client"],
 )
 app.add_middleware(SessionMiddleware, secret_key=get_settings().oauth_session_secret.get_secret_value(), session_cookie=OAUTH_COOKIE, max_age=600, same_site="lax", https_only=get_settings().production)
 
