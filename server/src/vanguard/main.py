@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from redis.asyncio import Redis
 from starlette.middleware.sessions import SessionMiddleware
 
+from vanguard.mobile import mobile
 from vanguard.auth import auth
 from vanguard.auth.oauth import OAUTH_COOKIE
 from vanguard.config import get_settings
@@ -48,6 +49,7 @@ v2 = APIRouter(
     tags=["v2"],
 )
 v2.include_router(auth)
+v2.include_router(mobile)
 
 @app.get(
     "/api/v2/schedule", response_model=Schedule,

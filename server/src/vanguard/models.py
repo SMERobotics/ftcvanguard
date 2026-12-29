@@ -1,4 +1,5 @@
-from datetime import datetime
+from datetime import datetime, UTC
+from enum import Enum
 
 from sqlmodel import SQLModel, Field, UniqueConstraint
 from pydantic import BaseModel, Field as PydanticField
@@ -50,3 +51,26 @@ class Registration(BaseModel):
 
 class Onboard(BaseModel):
     team_number: int = PydanticField(ge=1, le=2_147_483_647)
+
+class NotificationRequest(BaseModel):
+    token: str
+    title: str
+    body: str
+    data: dict[str, str] | None = None
+
+class DeviceType(str, Enum):
+    IOS='ios'
+    ANDROID='android'
+
+class Device(SQLModel, table=True):
+    id: int = Field(primary_key=True, default=None)
+    user_id: int = Field(foreign_key='user.id', index=True, ondelete="CASCADE")
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    device_type: DeviceType
+
+    token: str
+    active: bool = Field(default=True)
+
+class DeviceRegistration(BaseModel):
+    token: str
+    platform: DeviceType

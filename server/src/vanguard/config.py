@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     frontend_url: str
     production: bool
 
+    firebase_credential_path: str
+
 
 @lru_cache
 def get_settings() -> Settings:
