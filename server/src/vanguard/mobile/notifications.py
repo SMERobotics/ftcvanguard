@@ -50,6 +50,3 @@ async def _api_v2_mobile_device_status(user: CurrentUser, db: DB):
         raise HTTPException(401, f"Error fetching device status: {e}")
 
     return device
-
-hwo the fuck is it not 30 mins yet ive been coding for so long fuck youuuu you motherucker I don('t want to keep tying bs i want to do downstaris but absojltey bullshit ths is bro genuinely yo its like 2 minutes its not that hard for hakcatie to track this shit'
-'what the FUCK is this bro genuienly absolute ragebait bro how the fuck hasn't it teriggered yet fuck you) you vbum ass motherucker
